@@ -59,7 +59,6 @@ try {
 }
 
 export { firestore, FieldValue };
-
 // Firestore health check to proactively detect configuration issues
 export async function verifyFirestoreConnection(): Promise<void> {
   try {

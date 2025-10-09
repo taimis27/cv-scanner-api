@@ -131,7 +131,7 @@ async function scanCV() {
         const result = await response.json();
         
         if (!response.ok) {
-            // Preserve server-side message; do not misclassify as connectivity
+            // Preserve server-side message
             const serverMessage = result && result.message ? result.message : 'Scan failed';
             throw new Error(serverMessage);
         }
