@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CV Scanner - Upload & Analyze</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📄 CV Scanner</h1>
+            <p>Upload your CV to extract information and match keywords</p>
+        </header>
+
+        <main>
+            <!-- Upload Section -->
+            <section class="upload-section" id="uploadSection">
+                <div class="upload-area" id="uploadArea">
+                    <div class="upload-content">
+                        <div class="upload-icon">📁</div>
+                        <h3>Drop your CV here or click to browse</h3>
+                        <p>Only PDF files are supported (max 5MB)</p>
+                        <input type="file" id="fileInput" accept=".pdf" hidden>
+                        <button class="upload-btn" onclick="document.getElementById('fileInput').click()">
+                            Choose File
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="file-info" id="fileInfo" style="display: none;">
+                    <div class="file-details">
+                        <span class="file-name" id="fileName"></span>
+                        <span class="file-size" id="fileSize"></span>
+                        <button class="remove-file" onclick="removeFile()">✕</button>
+                    </div>
+                    <button class="scan-btn" id="scanBtn" onclick="scanCV()">
+                        <span class="btn-text">Scan CV</span>
+                        <span class="btn-loader" style="display: none;">⏳</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <div class="results-header">
+                    <h2>Scan Results</h2>
+                    <button class="rescan-btn" id="rescanBtn" onclick="rescanCV()">
+                        <span class="btn-text">Re-scan</span>
+                        <span class="btn-loader" style="display: none;">⏳</span>
+                    </button>
+                </div>
+
+                <div class="results-content">
+                    <div class="result-card">
+                        <h3>👤 Contact Information</h3>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <label>Email:</label>
+                                <span id="resultEmail">-</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Name:</label>
+                                <span id="resultName">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="result-card">
+                        <h3>🔍 Matched Keywords</h3>
+                        <div class="keywords-container" id="keywordsContainer">
+                            <p class="no-keywords">No keywords matched</p>
+                        </div>
+                        <div class="keywords-stats">
+                            <span id="keywordsCount">0</span> keywords matched
+                        </div>
+                    </div>
+
+                    <div class="result-card">
+                        <h3>📊 Scan Information</h3>
+                        <div class="info-grid">
+                            <div class="info-item">
+                                <label>Scanned At:</label>
+                                <span id="scannedAt">-</span>
+                            </div>
+                            <div class="info-item">
+                                <label>Last Updated:</label>
+                                <span id="updatedAt">-</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="actions">
+                    <button class="new-scan-btn" onclick="newScan()">Upload Another CV</button>
+                </div>
+            </section>
+
+            <!-- Error Section -->
+            <section class="error-section" id="errorSection" style="display: none;">
+                <div class="error-content">
+                    <div class="error-icon">⚠️</div>
+                    <h3>Error</h3>
+                    <p id="errorMessage"></p>
+                    <button class="retry-btn" onclick="hideError()">Try Again</button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
