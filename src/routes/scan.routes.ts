@@ -8,11 +8,16 @@ const router = Router();
 const storage = multer.memoryStorage();
 const upload = multer({ 
     storage: storage,
-    limits: { fileSize: 5 * 1024 * 1024 }, // 5MB file size limit
+    limits: { 
+        fileSize: 5 * 1024 * 1024, // 5MB file size limit
+        files: 1 // Only allow 1 file
+    },
     fileFilter: (req, file, cb) => {
+        console.log('Multer file filter - mimetype:', file.mimetype);
         if (file.mimetype === 'application/pdf') {
             cb(null, true);
         } else {
+            console.log('File rejected - not a PDF');
             cb(new Error('Only PDF files are allowed!'));
         }
     }
