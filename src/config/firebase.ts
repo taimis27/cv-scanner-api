@@ -59,7 +59,7 @@ try {
 }
 
 export { firestore, FieldValue };
-// Firestore health check to proactively detect configuration issues
+// Firestore health check to detect configuration issues
 export async function verifyFirestoreConnection(): Promise<void> {
   try {
     // Minimal read to trigger client/server handshake

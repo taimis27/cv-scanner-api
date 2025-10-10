@@ -32,6 +32,12 @@ function initializeEventListeners() {
     
     // Click to upload
     uploadArea.addEventListener('click', () => fileInput.click());
+    
+    // Upload button click
+    document.querySelector('.upload-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        fileInput.click();
+    });
 }
 
 // File handling functions
@@ -109,11 +115,6 @@ async function scanCV() {
         return;
     }
     
-    console.log('Starting CV scan...', {
-        fileName: selectedFile.name,
-        fileSize: selectedFile.size,
-        fileType: selectedFile.type
-    });
     
     setButtonLoading(scanBtn, true);
     hideError();
@@ -121,7 +122,6 @@ async function scanCV() {
     try {
         const formData = new FormData();
         formData.append('cv', selectedFile);
-        console.log('FormData created, sending request...');
         
         const response = await fetch(`${API_BASE_URL}/scan`, {
             method: 'POST',
@@ -140,7 +140,6 @@ async function scanCV() {
         currentEmail = result.email;
         
     } catch (error) {
-        console.error('Scan error:', error);
         let errorMessage = 'Failed to scan CV. Please try again.';
         
         // Only show connectivity error for real network failures (TypeError from fetch)

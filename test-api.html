@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>API Tester</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        button { margin: 5px; padding: 10px; }
+        pre { background: #f5f5f5; padding: 10px; border-radius: 5px; }
+        input, textarea { width: 300px; margin: 5px; }
+    </style>
+</head>
+<body>
+    <h1>CV Scanner API Tester</h1>
+    
+    <h2>Keywords API</h2>
+    
+    <h3>GET All Keywords</h3>
+    <button onclick="getAllKeywords()">Get All Keywords</button>
+    
+    <h3>GET Keyword by ID</h3>
+    <input type="text" id="keywordId" placeholder="Keyword ID">
+    <button onclick="getKeywordById()">Get Keyword</button>
+    
+    <h3>POST Create Keyword</h3>
+    <input type="text" id="keywordName" placeholder="Keyword">
+    <input type="text" id="keywordCategory" placeholder="Category">
+    <button onclick="createKeyword()">Create Keyword</button>
+    
+    <h3>PUT Update Keyword</h3>
+    <input type="text" id="updateId" placeholder="Keyword ID">
+    <input type="text" id="updateKeyword" placeholder="New Keyword">
+    <input type="text" id="updateCategory" placeholder="New Category">
+    <button onclick="updateKeyword()">Update Keyword</button>
+    
+    <h3>DELETE Keyword</h3>
+    <input type="text" id="deleteId" placeholder="Keyword ID">
+    <button onclick="deleteKeyword()">Delete Keyword</button>
+    
+    <h2>Response</h2>
+    <pre id="response"></pre>
+
+    <script>
+        const API_BASE = 'http://localhost:3000/api/v1';
+        
+        function displayResponse(data) {
+            document.getElementById('response').textContent = JSON.stringify(data, null, 2);
+        }
+        
+        async function getAllKeywords() {
+            try {
+                const response = await fetch(`${API_BASE}/keywords`);
+                const data = await response.json();
+                displayResponse(data);
+            } catch (error) {
+                displayResponse({ error: error.message });
+            }
+        }
+        
+        async function getKeywordById() {
+            const id = document.getElementById('keywordId').value;
+            if (!id) {
+                displayResponse({ error: 'Please enter a keyword ID' });
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_BASE}/keywords/${id}`);
+                const data = await response.json();
+                displayResponse(data);
+            } catch (error) {
+                displayResponse({ error: error.message });
+            }
+        }
+        
+        async function createKeyword() {
+            const keyword = document.getElementById('keywordName').value;
+            const category = document.getElementById('keywordCategory').value;
+            
+            if (!keyword || !category) {
+                displayResponse({ error: 'Please enter both keyword and category' });
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_BASE}/keywords`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        keyword: keyword,
+                        category: category,
+                        isActive: true
+                    })
+                });
+                const data = await response.json();
+                displayResponse(data);
+            } catch (error) {
+                displayResponse({ error: error.message });
+            }
+        }
+        
+        async function updateKeyword() {
+            const id = document.getElementById('updateId').value;
+            const keyword = document.getElementById('updateKeyword').value;
+            const category = document.getElementById('updateCategory').value;
+            
+            if (!id || !keyword || !category) {
+                displayResponse({ error: 'Please enter all fields' });
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_BASE}/keywords/${id}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        keyword: keyword,
+                        category: category
+                    })
+                });
+                const data = await response.json();
+                displayResponse(data);
+            } catch (error) {
+                displayResponse({ error: error.message });
+            }
+        }
+        
+        async function deleteKeyword() {
+            const id = document.getElementById('deleteId').value;
+            
+            if (!id) {
+                displayResponse({ error: 'Please enter a keyword ID' });
+                return;
+            }
+            
+            try {
+                const response = await fetch(`${API_BASE}/keywords/${id}`, {
+                    method: 'DELETE'
+                });
+                const data = await response.json();
+                displayResponse(data);
+            } catch (error) {
+                displayResponse({ error: error.message });
+            }
+        }
+    </script>
+</body>
+</html>
