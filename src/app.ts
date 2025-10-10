@@ -82,12 +82,15 @@ app.use((err: any, req: Request, res: Response, next: NextFunction) => {
     }
 
     // Handle Firebase/Firestore errors
-    if (err.code && (err.code.startsWith('firebase/') || err.code.startsWith('firestore/'))) {
+    if (
+        typeof err.code === 'string' &&
+        (err.code.startsWith('firebase/') || err.code.startsWith('firestore/'))
+      ) {
         return res.status(400).json({
-            message: 'Database operation failed',
-            error: 'Unable to process request at this time'
+          message: 'Database operation failed',
+          error: 'Unable to process request at this time'
         });
-    }
+      }      
 
     // Default server error
     res.status(err.statusCode || 500).json({

@@ -10,7 +10,7 @@ const upload = multer({
     storage: storage,
     limits: { 
         fileSize: 5 * 1024 * 1024, // 5MB file size limit
-        files: 1 // Only allow 1 file
+        files: 1
     },
     fileFilter: (req, file, cb) => {
         console.log('Multer file filter - mimetype:', file.mimetype);
