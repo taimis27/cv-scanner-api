@@ -134,15 +134,15 @@ Good luck\!
 | Method | Endpoint         | Description                                  | Request Body / Params | Success Response (200) | Error Response (4xx/5xx) |
 | :----- | :--------------- | :------------------------------------------- | :-------------------- | :--------------------- | :----------------------- |
 | POST   | /api/v1/keywords | Creates a new keyword record in the database | { "name": "Figma" } | {"id": "EwDqOczMzpcis5LeLZSD", "name": "Figma", "isActive": true, "createdAt": "2025-10-09T11:54:44.380Z", "updatedAt": "2025-10-09T11:54:44.380Z"} | Error 400 { "error": "'name' is required and must be a non-empty string" }|
-| GET | /api/v1/keywords | _Applicant to fill out (including query params)_ | | | |
-| GET | /api/v1/keywords/:id | _Applicant to fill out_ | | | |
-| PUT | /api/v1/keywords/:id | _Applicant to fill out_ | | | |
-| PATCH | /api/v1/keywords/:id/status | _Applicant to fill out_ | | | |
-| DELETE | /api/v1/keywords/:id | _Applicant to fill out_ | | | |
+| GET | /api/v1/keywords | Retrieves all active keywords | isActive=true | { "data": [ { "id": "EwDqOczMzpcis5LeLZSD", "name": "Figma", "isActive": true, "createdAt": "2025-10-09T11:54:44.380Z", "updatedAt": "2025-10-09T11:54:44.380Z" }, { "id": "SPrEFN34kHbGD7WAr5TR", "name": "Eddie", "isActive": true, "createdAt": "2025-10-09T11:34:33.173Z", "updatedAt": "2025-10-09T11:34:33.173Z" },... ], "page": 1, "limit": 10 } | { "error": "Invalid value for isActive; use 'true' or 'false'" } |
+| GET | /api/v1/keywords/:id | Retrieves keyword by id | /mp2HntnneDMVvCKvOSub | { "id": "mp2HntnneDMVvCKvOSub", "name": "TypeScript", "isActive": true, "createdAt": "2025-10-09T07:16:51.412Z", "updatedAt": "2025-10-09T07:16:51.412Z" } | { "error": "Keyword not found" }|
+| PUT | /api/v1/keywords/:id | Updates the keyword details | /mp2HntnneDMVvCKvOSub/status { "name": "SaaS", } | { "id": "mp2HntnneDMVvCKvOSub", "isActive": true, "createdAt": "2025-10-09T07:16:51.412Z", "name": "SaaS", "updatedAt": "2025-10-09T12:51:09.190Z" } | { "error": "Keyword not found" } |
+| PATCH | /api/v1/keywords/:id/status | Updates only the active status | /mp2HntnneDMVvCKvOSub/status { "isActive": false } | { "id": "mp2HntnneDMVvCKvOSub", "createdAt": "2025-10-09T07:16:51.412Z", "name": "SaaS", "isActive": false, "updatedAt": "2025-10-09T12:56:14.711Z" } | { "error": "Keyword not found" } |
+| DELETE | /api/v1/keywords/:id | Deletes the keyword | /mp2HntnneDMVvCKvOSub | { "message": "Keyword deleted" } | { "error": "Keyword not found" } |
 
 ### **Scan API**
 
 | Method | Endpoint       | Description             | Request Body / Params | Success Response (200) | Error Response (4xx/5xx) |
 | :----- | :------------- | :---------------------- | :-------------------- | :--------------------- | :----------------------- |
-| POST   | /api/v1/scan   | _Applicant to fill out_ |                       |                        |                          |
-| POST   | /api/v1/rescan | _Applicant to fill out_ |                       |                        |                          |
+| POST   | /api/v1/scan   | Scans the uploaded .pdf and returns data only if an email address is detected. | Key: cv Type: file Value: Añana – Resume.pdf | {"id": "edsonanana02@gmail.com", "email": "edsonanana02@gmail.com", "extractedName": "Edson C.", "matchedKeywords": [ "Git", "Figma", "HTML", "CSS", "JavaScript" ], "fullText": "\n\nEdson C. Añana \nedsonanana02@gmail.com ..."} | { "message": "No email address found in the CV." } |
+| POST   | /api/v1/rescan | Rescans the .pdf by determining the existence of email first | { "email": "edsonanana02@gmail.com" } | {"id": "edsonanana02@gmail.com", "email": "edsonanana02@gmail.com", "extractedName": "Edson C.", "matchedKeywords": [ "Git", "Figma", "HTML", "CSS", "JavaScript" ], "fullText": "\n\nEdson C. Añana \nedsonanana02@gmail.com ..."} | { "message": "No email address found in the CV." } |
