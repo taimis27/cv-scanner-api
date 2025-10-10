@@ -133,20 +133,7 @@ Good luck\!
 
 | Method | Endpoint         | Description                                  | Request Body / Params | Success Response (200) | Error Response (4xx/5xx) |
 | :----- | :--------------- | :------------------------------------------- | :-------------------- | :--------------------- | :----------------------- |
-| POST   | /api/v1/keywords | Creates a new keyword record in the database | { "name": "Figma" }   | {                      |
-
-    "id": "EwDqOczMzpcis5LeLZSD",
-    "name": "Figma",
-    "isActive": true,
-    "createdAt": "2025-10-09T11:54:44.380Z",
-    "updatedAt": "2025-10-09T11:54:44.380Z"
-
-}
-| Error 400
-{
-"error": "'name' is required and must be a non-empty string"
-}
-|
+| POST   | /api/v1/keywords | Creates a new keyword record in the database | { "name": "Figma" } | {"id": "EwDqOczMzpcis5LeLZSD", "name": "Figma", "isActive": true, "createdAt": "2025-10-09T11:54:44.380Z", "updatedAt": "2025-10-09T11:54:44.380Z"} | Error 400 { "error": "'name' is required and must be a non-empty string" }|
 | GET | /api/v1/keywords | _Applicant to fill out (including query params)_ | | | |
 | GET | /api/v1/keywords/:id | _Applicant to fill out_ | | | |
 | PUT | /api/v1/keywords/:id | _Applicant to fill out_ | | | |
